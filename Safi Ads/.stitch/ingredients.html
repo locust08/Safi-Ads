@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f6a34a",
+              "background-light": "#f8f7f5",
+              "background-dark": "#221910",
+            },
+            fontFamily: {
+              "display": ["Domine", "serif"],
+              "sans": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Domine', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 font-display">Safi</h2>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Shop All</a>
+<a class="text-sm font-semibold text-primary border-b-2 border-primary transition-colors" href="#">Ingredients</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Our Story</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Routine Guide</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-slate-900 dark:text-slate-100 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white hover:opacity-90 transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="mx-auto max-w-7xl px-6 py-16 md:py-24">
+<div class="flex flex-col gap-6 md:max-w-2xl">
+<span class="text-sm font-bold uppercase tracking-widest text-primary">Clean Science</span>
+<h1 class="text-5xl font-bold leading-tight md:text-6xl text-slate-900 dark:text-slate-100 font-display">Transparent by Design</h1>
+<p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    We believe you should know exactly what goes on your skin. Our formulations are built around clinically proven actives, ethically sourced and mindfully blended.
+                </p>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="mx-auto max-w-7xl px-6 mb-12">
+<div class="flex flex-col md:flex-row gap-4 justify-between items-center border-y border-primary/10 py-6">
+<div class="relative w-full md:w-96">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined">search</span>
+<input class="w-full rounded-xl border border-primary/20 bg-white dark:bg-slate-800 px-10 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Search ingredients..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+<button class="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-white">All Actives</button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-primary/20 transition-colors">Exfoliants</button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-primary/20 transition-colors">Soothing</button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-primary/20 transition-colors">Brightening</button>
+</div>
+</div>
+</section>
+<!-- Ingredients List -->
+<section class="mx-auto max-w-7xl px-6 pb-24">
+<div class="grid gap-12">
+<!-- Ingredient 1: Salicylic Acid -->
+<div class="group relative flex flex-col md:flex-row gap-8 items-start border-b border-primary/10 pb-12 transition-all">
+<div class="h-48 w-full md:w-72 overflow-hidden rounded-xl bg-slate-200">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up of clear liquid cosmetic product droplets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFu75Kbcm_i1uOaZod7Wi2UI44jEgCyHOnWItna3-RzlHRu-LpcKzHO7M9wDwZK1sCTejvSrkcvQP9_X7Ii83yyxOfYafqaPwgCG1pRGzp26DpxLxp2rrPOvYFdaTJrjPOD-oU_GNepSNxMzrFwR4kmAbsN_GsELCz6tSQsF_Jf9oywzUvW-yJtwc_BToi4782FrVmPEn2vXd2mjyygv7ibhNuKlCqQdpg2bT4V08847ysgb-JvhOwSi7g0brjJMkKKMJGLKPZ4CMz"/>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<h2 class="text-3xl font-bold font-display">Salicylic Acid (BHA)</h2>
+<span class="rounded bg-primary/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-primary">Clarifying</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                            A beta hydroxy acid that penetrates deep into pores to dissolve debris and excess sebum. Unlike AHAs which work on the surface, BHA is oil-soluble, making it the gold standard for treating congestion.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Exfoliates inside the pore lining</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Reduces breakout frequency</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Calms redness and inflammation</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Refines overall skin texture</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary font-bold cursor-pointer group/link">
+<span>Found in Clarity Serum</span>
+<span class="material-symbols-outlined transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Ingredient 2: Niacinamide -->
+<div class="group relative flex flex-col md:flex-row gap-8 items-start border-b border-primary/10 pb-12 transition-all">
+<div class="h-48 w-full md:w-72 overflow-hidden rounded-xl bg-slate-200">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist white powder in a glass laboratory dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq6gAd6vO9J8CGV11W7QyfCfAWJHEGrOttMPouajOw-RUZUcXfLpCgZUkJRWmq1tN5riY-1AwBfUe6_aRg91-s-7XX0pZlSXp7GOqHTuX_TV_didKzSoQHeuDv3LeX-8wiMfvr2D0XzQmMzTfyya56Vo8cEycI3z-yTC8GWSZc5LrKNRTnR8l1PKxHW6gbME2TnFoGIqEaaj3377f5afOkweRk2Ky4ShiwBMojvLyLxnVHeNFYbrf3v31XmdzC861kOXB5yvPUoKCu"/>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<h2 class="text-3xl font-bold font-display">Niacinamide</h2>
+<span class="rounded bg-primary/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-primary">Restorative</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                            Also known as Vitamin B3, Niacinamide is a powerhouse versatile ingredient that helps visibly minimize enlarged pores, improve uneven skin tone, and soften fine lines. It works well with almost every other active.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Strengthens the skin barrier</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Balances oil production</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Brightens dark spots</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Safe for sensitive skin types</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary font-bold cursor-pointer group/link">
+<span>Found in Barrier Cream</span>
+<span class="material-symbols-outlined transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Ingredient 3: Centella Asiatica -->
+<div class="group relative flex flex-col md:flex-row gap-8 items-start border-b border-primary/10 pb-12 transition-all">
+<div class="h-48 w-full md:w-72 overflow-hidden rounded-xl bg-slate-200">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Fresh green medicinal leaves on neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwZV7l7fSOQ0L-R2DaNtcoYoKe53rI9BZs15b6lts_aR8JLfo1dUlZqJvL5kW9EF15kHQkeBC3rA2F9PdWPgehNCzNmNlyGEeHN1bTfq6wZzPnljy_XAA9OrQDPHUPGUfZ-iYl1XWjphuezdLPCQ84d-GvLJqozqpazd9FC_FuVee8GpC7Kf9QjfODG5zfBgWeI_31g6-wUiCFhXncmIJl6SZbUWIH_vwdWgPY4XwZyvWQEM9II3vu7sF-UVLQ2lNQ-B5ybKaVMPUN"/>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<h2 class="text-3xl font-bold font-display">Centella Asiatica</h2>
+<span class="rounded bg-primary/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-primary">Soothing</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                            A perennial herb known as "Tiger Grass," Centella Asiatica is prized for its extraordinary healing properties. Rich in saponins, it provides immediate relief to compromised or irritated skin.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Accelerates wound healing</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Boosts antioxidant activity</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Calms stinging and burning</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">Stimulates collagen synthesis</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary font-bold cursor-pointer group/link">
+<span>Found in Recovery Gel</span>
+<span class="material-symbols-outlined transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary/5 py-24">
+<div class="mx-auto max-w-7xl px-6 text-center">
+<h2 class="text-3xl font-bold font-display mb-6">Unsure where to start?</h2>
+<p class="text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto">
+                    Take our 2-minute skin quiz and let our algorithm build the perfect active routine for your unique skin profile.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="rounded-xl bg-primary px-8 py-4 font-bold text-white hover:opacity-90 transition-all">Take the Skin Quiz</button>
+<button class="rounded-xl border border-primary px-8 py-4 font-bold text-primary hover:bg-primary/10 transition-all">Download Guide</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-16">
+<div class="mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+<div class="flex items-center gap-2 text-white">
+<div class="flex h-6 w-6 items-center justify-center rounded bg-primary">
+<span class="material-symbols-outlined text-sm">eco</span>
+</div>
+<h2 class="text-lg font-bold font-display">Safi</h2>
+</div>
+<p class="text-sm leading-relaxed">
+                    Clean, ethical, and effective skincare for the modern minimalist.
+                </p>
+</div>
+<div>
+<h3 class="text-white font-bold mb-6">Shop</h3>
+<ul class="flex flex-col gap-4 text-sm">
+<li><a class="hover:text-primary" href="#">New Arrivals</a></li>
+<li><a class="hover:text-primary" href="#">Best Sellers</a></li>
+<li><a class="hover:text-primary" href="#">Kits &amp; Sets</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-white font-bold mb-6">Support</h3>
+<ul class="flex flex-col gap-4 text-sm">
+<li><a class="hover:text-primary" href="#">Shipping Policy</a></li>
+<li><a class="hover:text-primary" href="#">Returns</a></li>
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-white font-bold mb-6">Newsletter</h3>
+<div class="flex gap-2">
+<input class="bg-slate-800 border-none rounded-lg px-4 py-2 text-sm w-full focus:ring-1 focus:ring-primary" placeholder="Your email" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mx-auto max-w-7xl px-6 mt-16 pt-8 border-t border-slate-800 text-xs text-center md:text-left">
+            © 2024 Safi Skincare. All rights reserved.
+        </div>
+</footer>
+</div>
+</body></html>

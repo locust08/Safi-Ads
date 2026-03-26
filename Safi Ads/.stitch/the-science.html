@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safi Science | Clinical Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f6a34a",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Domine", "serif"],
+                        "sans": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Domine', serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 antialiased">
+<div class="relative flex min-h-screen flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 border-b border-primary/10 bg-background-light/80 backdrop-blur-md px-6 lg:px-20 py-4">
+<div class="mx-auto flex max-w-7xl items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl">science</span>
+</div>
+<h2 class="text-2xl font-bold tracking-tight text-slate-900">Safi <span class="text-primary">Science</span></h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-10">
+<a class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors" href="#">Technology</a>
+<a class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors" href="#">Formulas</a>
+<a class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors" href="#">Clinical Trials</a>
+<a class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors" href="#">Lab Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined">flare</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-900 text-white hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative h-[600px] w-full overflow-hidden bg-slate-900">
+<div class="absolute inset-0 opacity-40 bg-cover bg-center" data-alt="High-tech modern laboratory with scientific equipment" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtxCAriC-Sv9wwi2NRIsy3iwoENK4826kYhxbp_OFYmoNX6esXLwvNXZrpF44qFn1dUVMNzsY4-NlTh_2iluWn5aUX0gUH7-kHpIcLrv5-DEzwkeN0yc6Y6IdIoGOLUJPRYtmMIePyuOhsQjFR6kGYu1BjLaELR7cNfqTcFUYRBkdHyYDOF6rj4r3DDaK6RTX7_jRAe-WLJHHPug5lm5p5U0LHkP2mhAdB43xJmZwe-3cEIFbcjVU2XjZzgfNc8xvNFwcx2bxVsRpD");'></div>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent"></div>
+<div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 lg:px-20">
+<span class="mb-4 inline-block rounded-full bg-primary/20 px-4 py-1 text-sm font-bold uppercase tracking-widest text-primary">Clinical Excellence</span>
+<h1 class="max-w-3xl text-5xl md:text-7xl font-bold leading-tight text-white mb-6">
+                    The Molecular <br/>Future of Skin.
+                </h1>
+<p class="max-w-xl text-lg text-slate-300 mb-8 leading-relaxed">
+                    Safi Clinical leverages proprietary encapsulation technologies to deliver bio-active ingredients precisely where they are needed most, ensuring maximum efficacy with zero compromise.
+                </p>
+<div class="flex gap-4">
+<button class="rounded bg-primary px-8 py-4 text-sm font-bold text-white shadow-lg hover:bg-primary/90 transition-all uppercase tracking-wider">Explore Technology</button>
+<button class="rounded border border-white/30 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-all uppercase tracking-wider">View Papers</button>
+</div>
+</div>
+</section>
+<!-- Technology Grid -->
+<section class="py-24 px-6 lg:px-20 bg-background-light">
+<div class="mx-auto max-w-7xl">
+<div class="mb-16 text-center">
+<h2 class="text-4xl font-bold text-slate-900 mb-4">Precision Encapsulation</h2>
+<p class="mx-auto max-w-2xl text-slate-600">Our breakthrough delivery systems protect sensitive actives from oxidation and ensure controlled release over 24 hours.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="flex gap-6 p-6 rounded-xl bg-white border border-primary/10 shadow-sm">
+<div class="flex-shrink-0 flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">bubble_chart</span>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-2">Encapsulated Salicylic Acid</h3>
+<p class="text-slate-600 leading-relaxed text-sm">Our 2% Salicylic Acid is wrapped in a sub-micron lipid sphere. This allows the BHA to bypass surface irritation and release deep within the pore structure over 12 hours.</p>
+<div class="mt-4 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-tighter">
+<span>Learn more about lipid delivery</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="flex gap-6 p-6 rounded-xl bg-white border border-primary/10 shadow-sm">
+<div class="flex-shrink-0 flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-2">pH Balanced Formula (5.5)</h3>
+<p class="text-slate-600 leading-relaxed text-sm">Every Safi formula is strictly calibrated to pH 5.5—the exact acidity of a healthy skin mantle—to preserve the microbiome and prevent inflammatory responses.</p>
+<div class="mt-4 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-tighter">
+<span>Download pH Integrity Study</span>
+<span class="material-symbols-outlined text-sm">download</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 rounded-xl bg-primary/5 group-hover:bg-primary/10 transition-all"></div>
+<img alt="Microscopic view of encapsulated particles" class="relative rounded-lg shadow-2xl object-cover aspect-square w-full" data-alt="Abstract microscopic view of golden spheres in liquid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2AeDwQr5RSCetltcidK2lDQfpfjrNFReqWC4cjGSXqtdnNQq8OjXuTBi6NKAhKws8qZLv_8n_pJ6IrGcR0TV6yHJgHiDxyag7TVqBq0MeUzOCMXsBIa8OynvMOgzT7k4BXfAHZb_a_7RwMlPWv-1i1uqzG1qtLvyJaTV1Y1Q2gVgGJzVovyjf85CsADO4SNQujfeGHSmhfrAeQ3T-0aKrEkqdr56KcXyBiUhvamIOOwnmL5RPzXXckxojMNHhGS3VWI1eUsIg5Vkp"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-slate-900 py-20">
+<div class="mx-auto max-w-7xl px-6 lg:px-20">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div>
+<div class="text-4xl font-bold text-primary mb-2">98%</div>
+<div class="text-slate-400 text-sm uppercase tracking-widest font-semibold">Stability Rating</div>
+</div>
+<div>
+<div class="text-4xl font-bold text-primary mb-2">12hr</div>
+<div class="text-slate-400 text-sm uppercase tracking-widest font-semibold">Active Release</div>
+</div>
+<div>
+<div class="text-4xl font-bold text-primary mb-2">0.0</div>
+<div class="text-slate-400 text-sm uppercase tracking-widest font-semibold">Irritation Score</div>
+</div>
+<div>
+<div class="text-4xl font-bold text-primary mb-2">240+</div>
+<div class="text-slate-400 text-sm uppercase tracking-widest font-semibold">Clinical Trials</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Molecular Detail Section -->
+<section class="py-24 px-6 lg:px-20">
+<div class="mx-auto max-w-7xl">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1">
+<h2 class="text-3xl font-bold text-slate-900 mb-6">Scientific Methodology</h2>
+<p class="text-slate-600 mb-8 leading-relaxed">We don't just follow trends; we define them through rigorous peer-reviewed research and pharmacological standards.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Double-blind placebo testing
+                            </li>
+<li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Independent dermatological audits
+                            </li>
+<li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Real-time stability monitoring
+                            </li>
+</ul>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="h-64 rounded-xl bg-cover bg-center" data-alt="Laboratory technician working with professional pipette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9vDS94vmd2XeWXzTr9Abuv_WbmX9tcn6coGpr8OU5g347z2oRpEA2MSe1zZojYiO_fZYiz4iTgYlsDGEIn8P2SJXkwij_iN_Irb3Jxe7n2YAJR3hRvRP7zq5SBBylqE-czpLEwjdfJbTRc6zZ2DKWbHDDHw_eEDqLL_VbEapoZUNLZ9R2xvVkYSQt71_WuM7o3wjF956avKP9JpKnIj4wYLdrxeExNWYRlhjQOe6kT1OEW2Eivd3C5xfTsOpuwwYCgGr3qhB0xhpt");'></div>
+<div class="h-64 rounded-xl bg-cover bg-center" data-alt="Close up of pharmaceutical vials and chemicals" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtCHc1p0tRPf-xbZsLtnpAcOu9nX6maVA66cVnbxfjcnQaZkZ0iA5nXQ_G41vr5Rae3rEe6llCEwWDwoi_0DtI7Ijtc39WdCNA7Dfg_Z2t8cMQe1TST9Rmyiwyve5qcJUZ5PSMrq5cpST0HpJ86-leKnRhGgll4ZoS9cjbwgLcK0WNpe-xUyicd9WAi7kzc81Qx1l85ptodBwkPswJi2plHh10Tc4NOvWPtMH27tH9f8KGI3B744uznax3JMzed-ZzkBap4IMLaWDn");'></div>
+<div class="h-64 rounded-xl bg-cover bg-center sm:col-span-2" data-alt="Modern clean scientific research facility interior" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZasEcc0-Daa-Zmz4P52_h3y3jcZ06KWvRUsJzJdNss1I74xpBbMsEzTFhDV0N2Y-Fx7oOpUEAZApGuhF8_UpiwWnqa1AIMuPIzLuej8e_wGepMDQnujL_-pGxJyK6Wv_LX0BvEpnSVeqs8Dx_Ey2IswPggmvErAIQeqj923f2SYLRbh1MvwXvKBL9TOxcxjUOXFDpf38so0XCDYRHB5giQTpKkjDvPF2ZdxrNc96zO0mKv0e21Joo5iRZ8ll_7AVuYX_HWwz_7v5B");'></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter/Call to Action -->
+<section class="bg-primary/5 border-t border-primary/10 py-24 px-6">
+<div class="mx-auto max-w-3xl text-center">
+<span class="material-symbols-outlined text-5xl text-primary mb-6">biotech</span>
+<h2 class="text-4xl font-bold text-slate-900 mb-4">Stay Informed on Skin Science</h2>
+<p class="text-slate-600 mb-10">Receive monthly digests of our latest clinical trials and formulation breakthroughs.</p>
+<form class="flex flex-col sm:flex-row gap-3">
+<input class="flex-grow rounded-lg border-slate-200 bg-white px-6 py-4 text-sm focus:border-primary focus:ring-primary" placeholder="professional@email.com" type="email"/>
+<button class="rounded-lg bg-slate-900 px-8 py-4 text-sm font-bold text-white shadow-lg hover:bg-slate-800 transition-all whitespace-nowrap">Subscribe to Journal</button>
+</form>
+<p class="mt-4 text-xs text-slate-400">By subscribing, you agree to our professional data handling policy.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-16 px-6 lg:px-20">
+<div class="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">science</span>
+</div>
+<h2 class="text-xl font-bold text-white">Safi Clinical</h2>
+</div>
+<p class="max-w-sm text-sm leading-relaxed">
+                    Safi is a research-first skincare laboratory dedicated to the science of biocompatible formulas and high-performance active delivery.
+                </p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Navigation</h4>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Our Lab</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Patent Portfolio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ingredients Glossary</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ethics &amp; Standards</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Resources</h4>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Clinical Reports</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Dermatologist Login</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Safety Data Sheets</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Lab</a></li>
+</ul>
+</div>
+</div>
+<div class="mx-auto max-w-7xl mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between gap-6 text-xs uppercase tracking-widest">
+<p>© 2024 Safi Science Laboratories. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="hover:text-white transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-white transition-colors" href="#">Compliance</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,10 @@
+.DS_Store
+.next
+node_modules
+.stitch
+/Updated clips
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+/*.mov

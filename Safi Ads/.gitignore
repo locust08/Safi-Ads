@@ -1,0 +1,31 @@
+.env.local
+.env*.local
+.next
+node_modules
+.vercel
+.DS_Store
+
+# Local creative exports and raw media not used by the app runtime
+Updated clips/
+ChatGPT Image Jan 29, 2026 at 03_05_10 PM.png
+Clip1.mp4
+Clip3.mp4
+Day7 (D).jpeg
+K1 (F).png
+K10_CTA (Final).png
+K10_CTA.png
+K1_Hook.png
+K2_Relate.png
+K3_Pain.png
+K4_Decision.mp4
+K5_Product reveal.png
+K6_.png
+K7_上脸方式.png
+K8a.png
+K8b.png
+K8c.png
+Safi video ads (F).mov
+WhatsApp Image 2026-01-29 at 11.31.01.jpeg
+dreamina-2026-01-28-4635-16_9，真实UGC手机近景，马来西亚年轻穆斯林女生，米色头巾，脸颊极近景ECU....png
+dreamina-2026-01-29-8488-参考图1的人物特征，一位戴着米色头巾的马来西亚年轻穆斯林女性，在干净的浴室里。她....png
+dreamina-2026-01-29-9875-参考图1的产品，将背景替换为高端护肤广告特效背景：从暖橙色到浅金色的渐变，中心更....png
