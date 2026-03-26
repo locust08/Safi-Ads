@@ -4,23 +4,15 @@ import { useState } from "react";
 import { MessageSquareMore } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  HIDDEN_TRACKING_FIELD_NAMES,
+  resolveTrackingFields,
+  type HiddenTrackingFieldName,
+} from "@/lib/client-tracking";
 import { trackLeadFormSubmitSuccess } from "@/lib/analytics";
 import {
-  CLICK_ID_PARAM_KEYS,
-  extractTrackingParams,
-  mergeUtmPayload,
-  parseUtmPayload,
-  UTM_COOKIE_NAME,
-  UTM_PARAM_KEYS,
   type UtmPayload,
 } from "@/lib/utm";
-
-const HIDDEN_FIELD_NAMES = [
-  ...UTM_PARAM_KEYS,
-  ...CLICK_ID_PARAM_KEYS,
-  "landing_page_url",
-  "referrer",
-] as const;
 
 const ENQUIRY_OPTIONS = [
   "Product enquiry",
@@ -42,43 +34,7 @@ const INITIAL_FORM_VALUES = {
   message: "",
 };
 
-type HiddenFieldName = (typeof HIDDEN_FIELD_NAMES)[number];
 type LeadFormValues = typeof INITIAL_FORM_VALUES;
-
-function readCookie(name: string) {
-  if (typeof document === "undefined") {
-    return null;
-  }
-
-  const cookies = document.cookie.split("; ");
-
-  for (const cookie of cookies) {
-    const [cookieName, ...cookieValue] = cookie.split("=");
-
-    if (cookieName === name) {
-      return decodeURIComponent(cookieValue.join("="));
-    }
-  }
-
-  return null;
-}
-
-function resolveTrackingFields() {
-  if (typeof window === "undefined") {
-    return {};
-  }
-
-  const cookiePayload = parseUtmPayload(readCookie(UTM_COOKIE_NAME)) ?? {};
-  const searchPayload = extractTrackingParams(
-    new URLSearchParams(window.location.search),
-  );
-
-  return mergeUtmPayload(cookiePayload, {
-    ...searchPayload,
-    landing_page_url: window.location.href,
-    referrer: document.referrer || cookiePayload.referrer,
-  });
-}
 
 export function HomeLeadForm() {
   const [formValues, setFormValues] = useState(INITIAL_FORM_VALUES);
@@ -122,6 +78,7 @@ export function HomeLeadForm() {
 
       const responseBody = (await response.json()) as {
         error?: string;
+        leadId?: string;
         whatsappRedirectReady?: boolean;
         whatsappRedirectUrl?: string | null;
         issues?: string[];
@@ -135,6 +92,7 @@ export function HomeLeadForm() {
 
       trackLeadFormSubmitSuccess({
         formName: "home_footer_lead_form",
+        leadId: responseBody.leadId,
         pagePath: window.location.pathname,
         pageUrl: window.location.href,
         tracking: trackingFields,
@@ -170,13 +128,13 @@ export function HomeLeadForm() {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-      {HIDDEN_FIELD_NAMES.map((fieldName) => (
+      {HIDDEN_TRACKING_FIELD_NAMES.map((fieldName) => (
         <input
           key={fieldName}
           name={fieldName}
           suppressHydrationWarning
           type="hidden"
-          value={trackingFields[fieldName as HiddenFieldName] ?? ""}
+          value={trackingFields[fieldName as HiddenTrackingFieldName] ?? ""}
         />
       ))}
 

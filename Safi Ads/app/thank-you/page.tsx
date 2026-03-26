@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -9,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { ThankYouAnalyticsTracker } from "@/components/analytics/thank-you-analytics-tracker";
 import { MicrositeHeader } from "@/components/microsite/navigation";
 import { SafiLogoLink, SafiProductCard } from "@/components/microsite/shared";
 import { Button } from "@/components/ui/button";
@@ -54,6 +56,7 @@ const perks = [
 
 type ThankYouPageProps = {
   searchParams?: Promise<{
+    order?: string | string[];
     product?: string | string[];
     qty?: string | string[];
   }>;
@@ -65,6 +68,9 @@ function readSingleValue(value?: string | string[]) {
 
 export default async function ThankYouPage({ searchParams }: ThankYouPageProps) {
   const params = searchParams ? await searchParams : undefined;
+  const orderId =
+    readSingleValue(params?.order) ??
+    `SF-${randomUUID().slice(0, 8).toUpperCase()}`;
   const selectedProduct = getSafiProduct(readSingleValue(params?.product));
   const parsedQuantity = Number.parseInt(readSingleValue(params?.qty) ?? "1", 10);
   const quantity = Number.isFinite(parsedQuantity)
@@ -75,6 +81,13 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
   return (
     <div className="min-h-screen bg-background-light text-slate-900">
       <div className="flex min-h-screen flex-col">
+        <ThankYouAnalyticsTracker
+          orderId={orderId}
+          productId={selectedProduct.id}
+          productName={selectedProduct.orderLabel}
+          quantity={quantity}
+          value={total}
+        />
         <MicrositeHeader currentPath="/thank-you" />
 
         <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-12 lg:px-20">
@@ -107,7 +120,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
 
             <div className="mx-auto w-full max-w-[420px] lg:mr-0">
               <SafiProductCard
-                badge="Order #SF-2048"
+                badge={`Order #${orderId}`}
                 className="bg-white"
                 imageAlt={selectedProduct.alt}
                 imageSrc={selectedProduct.image}

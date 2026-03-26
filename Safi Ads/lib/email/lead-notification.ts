@@ -109,9 +109,10 @@ function isProductionLikeEnvironment() {
 }
 
 function getLeadNotificationFromEmail() {
-  const value = isProductionLikeEnvironment()
-    ? process.env.RESEND_FROM_EMAIL_PROD
-    : process.env.RESEND_FROM_EMAIL_DEV;
+  const value =
+    process.env.RESEND_FROM_EMAIL ??
+    process.env.RESEND_FROM_EMAIL_PROD ??
+    process.env.RESEND_FROM_EMAIL_DEV;
 
   if (!value) {
     return FALLBACK_LEAD_NOTIFICATION_FROM;
@@ -122,9 +123,11 @@ function getLeadNotificationFromEmail() {
 
 function getLeadNotificationToEmail() {
   return (
+    process.env.RESEND_TO_EMAIL ??
     (isProductionLikeEnvironment()
       ? process.env.RESEND_TO_EMAIL_PROD
-      : process.env.RESEND_TO_EMAIL_DEV) ?? FALLBACK_LEAD_NOTIFICATION_TO
+      : process.env.RESEND_TO_EMAIL_DEV) ??
+    FALLBACK_LEAD_NOTIFICATION_TO
   );
 }
 

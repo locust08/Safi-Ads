@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   CheckCircle2,
-  CreditCard,
   Gift,
-  Lock,
   Sprout,
   XCircle,
 } from "lucide-react";
 
+import { ShopAnalyticsTracker } from "@/components/analytics/shop-analytics-tracker";
 import { MicrositeHeader } from "@/components/microsite/navigation";
+import { ShopCheckoutForm } from "@/components/shop/shop-checkout-form";
 import { SafiLogoLink, SafiProductCard } from "@/components/microsite/shared";
 import { Button } from "@/components/ui/button";
-import { formatMyr, getSafiProduct } from "@/lib/products";
+import { getSafiProduct } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Safi | Shop",
@@ -105,6 +104,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div className="min-h-screen bg-background-light text-slate-900">
       <div className="relative flex min-h-screen flex-col overflow-x-hidden">
+        <ShopAnalyticsTracker
+          productId={selectedProduct.id}
+          productName={selectedProduct.orderLabel}
+          quantity={quantity}
+          value={subtotal}
+        />
         <MicrositeHeader currentPath="/shop" />
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 lg:px-20">
@@ -205,157 +210,11 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               Secure Checkout
             </h2>
 
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-              <div className="space-y-8">
-                <div>
-                  <h3 className="mb-4 flex items-center gap-2 text-lg font-bold">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs text-primary">
-                      1
-                    </span>
-                    Shipping Details
-                  </h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <input
-                      className="col-span-1 rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                      placeholder="First Name"
-                      type="text"
-                    />
-                    <input
-                      className="col-span-1 rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                      placeholder="Last Name"
-                      type="text"
-                    />
-                    <input
-                      className="col-span-2 rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                      placeholder="Address"
-                      type="text"
-                    />
-                    <input
-                      className="col-span-1 rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                      placeholder="City"
-                      type="text"
-                    />
-                    <input
-                      className="col-span-1 rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                      placeholder="Postal Code"
-                      type="text"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="mb-4 flex items-center gap-2 text-lg font-bold">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs text-primary">
-                      2
-                    </span>
-                    Payment Method
-                  </h3>
-
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between rounded-lg border border-primary bg-primary/5 p-4">
-                      <div className="flex items-center gap-3">
-                        <CreditCard className="size-5 text-primary" />
-                        <span className="text-sm font-medium">
-                          Credit / Debit Card
-                        </span>
-                      </div>
-                      <div className="flex gap-2">
-                        <div
-                          aria-label="Visa card icon placeholder"
-                          className="h-5 w-8 rounded bg-slate-200"
-                        />
-                        <div
-                          aria-label="Mastercard icon placeholder"
-                          className="h-5 w-8 rounded bg-slate-200"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4">
-                      <input
-                        className="rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                        placeholder="Card Number"
-                        type="text"
-                      />
-                      <div className="grid grid-cols-2 gap-4">
-                        <input
-                          className="rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                          placeholder="MM/YY"
-                          type="text"
-                        />
-                        <input
-                          className="rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
-                          placeholder="CVC"
-                          type="text"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <aside className="h-fit rounded-xl border border-primary/5 bg-slate-100 p-8">
-                <h3 className="mb-6 text-lg font-bold">Order Summary</h3>
-
-                <div className="mb-8 space-y-4">
-                  <div className="flex items-center justify-between gap-4 text-sm">
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-14 w-14 overflow-hidden rounded-lg bg-white ring-1 ring-primary/10">
-                        <Image
-                          alt={selectedProduct.alt}
-                          className="object-contain p-1"
-                          fill
-                          sizes="56px"
-                          src={selectedProduct.image}
-                        />
-                      </div>
-                      <div>
-                        <p className="font-bold uppercase tracking-tight">
-                          {selectedProduct.orderLabel}
-                        </p>
-                        <p className="text-slate-500">
-                          Qty {quantity} • {selectedProduct.shippingLabel}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-bold">{formatMyr(subtotal)}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3 border-t border-slate-200 pt-6">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">Subtotal</span>
-                    <span>{formatMyr(subtotal)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-500">Shipping</span>
-                    <span className="text-xs font-bold uppercase text-green-600">
-                      Free
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold">
-                    <span>Total Today</span>
-                    <span>{formatMyr(subtotal)}</span>
-                  </div>
-                </div>
-
-                <Button
-                  asChild
-                  className="mt-8 flex w-full items-center justify-center gap-2 py-4 text-slate-900"
-                >
-                  <Link
-                    href={`/thank-you?product=${selectedProduct.id}&qty=${quantity}`}
-                  >
-                    <Lock className="size-4" />
-                    Complete Purchase
-                  </Link>
-                </Button>
-
-                <p className="mt-4 text-center text-[10px] uppercase tracking-[0.22em] text-slate-500">
-                  Secure 256-bit SSL Encrypted Payment
-                </p>
-              </aside>
-            </div>
+            <ShopCheckoutForm
+              product={selectedProduct}
+              quantity={quantity}
+              subtotal={subtotal}
+            />
           </section>
         </main>
 

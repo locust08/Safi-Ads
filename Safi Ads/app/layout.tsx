@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Poppins, Public_Sans } from "next/font/google";
 import { Suspense } from "react";
 
+import { PageAnalyticsTracker } from "@/components/analytics/page-analytics-tracker";
 import { UtmTracker } from "@/components/analytics/utm-tracker";
 import { FloatingWhatsAppButton } from "@/components/microsite/floating-whatsapp-button";
 
@@ -59,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 
-gtag('config', '${ga4Id}');`,
+gtag('config', '${ga4Id}', { send_page_view: false });`,
           }}
         />
       </head>
@@ -74,6 +75,7 @@ gtag('config', '${ga4Id}');`,
         </noscript>
         <Suspense fallback={null}>
           <UtmTracker />
+          <PageAnalyticsTracker />
         </Suspense>
         {children}
         <FloatingWhatsAppButton />
